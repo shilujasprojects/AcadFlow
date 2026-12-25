@@ -1,0 +1,350 @@
+/* AcadFlow Custom Styles & Theme System */
+:root {
+  --af-primary: #1e3a8a;
+  --af-primary-hover: #1e40af;
+  --af-secondary: #0d9488;
+  --af-accent: #6366f1;
+  --af-bg-light: #f8fafc;
+  --af-card-bg: #ffffff;
+  --af-border-color: #e2e8f0;
+  --af-text-muted: #64748b;
+  --af-text-heading: #0f172a;
+  --af-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+}
+
+[data-theme='dark'],
+[data-bs-theme='dark'] {
+  color-scheme: dark;
+  --af-primary: #3b82f6;
+  --af-primary-hover: #60a5fa;
+  --af-secondary: #14b8a6;
+  --af-accent: #818cf8;
+  --af-bg-light: #0f172a;
+  --af-card-bg: #1e293b;
+  --af-border-color: #334155;
+  --af-text-muted: #94a3b8;
+  --af-text-heading: #f8fafc;
+  --af-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+
+  /* Bootstrap 5.3 Dark Theme Overrides */
+  --bs-body-bg: #0f172a;
+  --bs-body-bg-rgb: 15, 23, 42;
+  --bs-body-color: #f8fafc;
+  --bs-body-color-rgb: 248, 250, 252;
+  --bs-emphasis-color: #f8fafc;
+  --bs-emphasis-color-rgb: 248, 250, 252;
+  --bs-heading-color: #f8fafc;
+  --bs-secondary-color: #94a3b8;
+  --bs-secondary-color-rgb: 148, 163, 184;
+  --bs-tertiary-color: #cbd5e1;
+  --bs-secondary-bg: #1e293b;
+  --bs-secondary-bg-rgb: 30, 41, 59;
+  --bs-tertiary-bg: #1e293b;
+  --bs-tertiary-bg-rgb: 30, 41, 59;
+  --bs-card-bg: #1e293b;
+  --bs-card-color: #f8fafc;
+  --bs-card-border-color: #334155;
+  --bs-border-color: #334155;
+  --bs-modal-bg: #1e293b;
+  --bs-modal-color: #f8fafc;
+  --bs-list-group-bg: #1e293b;
+  --bs-list-group-color: #f8fafc;
+  --bs-table-bg: transparent;
+  --bs-table-color: #f8fafc;
+  --bs-dropdown-bg: #1e293b;
+  --bs-dropdown-color: #f8fafc;
+  --bs-dropdown-link-color: #e2e8f0;
+  --bs-dropdown-link-hover-bg: #334155;
+  --bs-dropdown-link-hover-color: #ffffff;
+  --bs-nav-link-color: #94a3b8;
+  --bs-nav-link-hover-color: #f8fafc;
+}
+
+[data-theme='dark'] .form-control,
+[data-theme='dark'] .form-select,
+[data-theme='dark'] .input-group-text {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+[data-theme='dark'] .form-control::placeholder {
+  color: #64748b;
+}
+
+[data-theme='dark'] .btn-outline-secondary {
+  color: #cbd5e1;
+  border-color: #475569;
+}
+
+[data-theme='dark'] .btn-outline-secondary:hover {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+/* Prevent accidental black text on dark UI surfaces, while preserving white A4 preview paper & bright badges */
+[data-theme='dark'] .text-dark:not(.bg-warning):not(.bg-light):not(.bg-info):not(.bg-warning *):not(.preview-paper *) {
+  color: #f8fafc !important;
+}
+
+[data-theme='dark'] .preview-paper,
+[data-theme='dark'] .preview-paper .text-dark {
+  color: #0f172a !important;
+}
+
+[data-theme='dark'] .preview-paper .bg-light {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bs-body-bg, #f8fafc);
+  color: var(--bs-body-color, #0f172a);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+/* Academic Serif font for preview documents */
+.academic-font {
+  font-family: 'Merriweather', 'Times New Roman', serif;
+}
+
+/* Navbar branding */
+.navbar-brand-acadflow {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #1e3a8a 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme='dark'] .navbar-brand-acadflow {
+  background: linear-gradient(135deg, #60a5fa 0%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Cards */
+.acadflow-card {
+  border-radius: 12px;
+  border: 1px solid var(--af-border-color);
+  background: var(--af-card-bg);
+  box-shadow: var(--af-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.acadflow-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Split screen editor layout */
+.split-screen-container {
+  display: flex;
+  height: calc(100vh - 70px);
+  overflow: hidden;
+}
+
+.editor-pane {
+  flex: 1;
+  overflow-y: auto;
+  border-right: 1px solid var(--af-border-color);
+  padding: 1.5rem;
+}
+
+.preview-pane {
+  flex: 1;
+  overflow-y: auto;
+  background: #e2e8f0;
+  padding: 2rem;
+}
+
+[data-theme='dark'] .preview-pane {
+  background: #020617;
+}
+
+.preview-paper {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  min-height: 1056px;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2.5rem;
+  border-radius: 4px;
+}
+
+/* Responsive adjustments for small (<768px) and medium (768px-991px) screens */
+@media (max-width: 991.98px) {
+  .split-screen-container {
+    flex-direction: column;
+    height: auto;
+    min-height: calc(100vh - 70px);
+    overflow: visible;
+  }
+
+  .editor-pane {
+    width: 100% !important;
+    border-right: none;
+    border-bottom: 1px solid var(--af-border-color);
+    padding: 1rem;
+  }
+
+  .preview-pane {
+    width: 100% !important;
+    padding: 1rem;
+  }
+
+  .preview-paper {
+    padding: 1.25rem;
+    min-height: auto;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .acadflow-hero-title {
+    font-size: 2rem !important;
+    line-height: 1.2;
+  }
+}
+
+/* Academic Document Studio responsive split layout */
+.studio-split-container {
+  display: flex;
+  flex-direction: row;
+  flex: 1 1 auto;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.studio-form-pane {
+  width: 45%;
+  overflow-y: auto;
+  border-right: 1px solid var(--af-border-color);
+}
+
+.studio-form-pane.is-full {
+  width: 100%;
+  border-right: none;
+}
+
+.studio-preview-pane {
+  width: 55%;
+  overflow: auto;
+}
+
+.studio-preview-pane.is-full {
+  width: 100%;
+}
+
+@media (max-width: 991.98px) {
+  .studio-split-container {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .studio-form-pane,
+  .studio-preview-pane {
+    width: 100% !important;
+    border-right: none;
+    overflow: visible;
+  }
+
+  .studio-form-pane {
+    border-bottom: 1px solid var(--af-border-color);
+  }
+}
+
+/* Homepage Hero & Animated Showcase Styles */
+.acadflow-hero-bg {
+  background: radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.14), transparent 45%),
+              radial-gradient(circle at 85% 30%, rgba(13, 148, 136, 0.14), transparent 45%),
+              radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.10), transparent 50%);
+}
+
+[data-theme='dark'] .acadflow-hero-bg {
+  background: radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.18), transparent 45%),
+              radial-gradient(circle at 85% 30%, rgba(20, 184, 166, 0.16), transparent 45%),
+              radial-gradient(circle at 50% 90%, rgba(129, 140, 248, 0.12), transparent 50%);
+}
+
+@keyframes afFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.af-float-slow {
+  animation: afFloat 5s ease-in-out infinite;
+}
+
+.af-step-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+@keyframes afGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.af-gradient-text {
+  background: linear-gradient(90deg, #1e3a8a, #2563eb, #0d9488, #2563eb);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: afGradientShift 6s ease infinite;
+}
+
+[data-theme='dark'] .af-gradient-text {
+  background: linear-gradient(90deg, #60a5fa, #38bdf8, #2dd4bf, #818cf8);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: afGradientShift 6s ease infinite;
+}
+
+.rich-academic-editable:empty:before {
+  content: attr(data-placeholder);
+  color: var(--af-text-muted);
+  pointer-events: none;
+}
+
+.rich-academic-editable sub,
+.rich-academic-editable sup {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--af-border-color);
+  border-radius: 4px;
+}
