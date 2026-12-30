@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import React, { useEffect, useState, useCallback } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
 import {
   Card,
   Form,
@@ -11,13 +11,11 @@ import {
   Spinner,
   Badge,
   Modal,
-  Alert,
   ListGroup,
 } from 'react-bootstrap';
 import { projectAPI, documentAPI } from '../../services/api';
 import { useAutoSave } from '../../hooks/useAutoSave';
 import {
-  Save,
   Zap,
   History,
   MessageSquare,
@@ -26,8 +24,6 @@ import {
   Plus,
   Trash2,
   RotateCcw,
-  Sparkles,
-  FileSpreadsheet,
   FileText,
 } from 'lucide-react';
 import CreateAcademicReportModal from '../../components/academic/CreateAcademicReportModal';
@@ -52,7 +48,7 @@ export default function ProjectWorkspacePage() {
   const [commentSection, setCommentSection] = useState('Abstract');
   const [showAcademicBuilderModal, setShowAcademicBuilderModal] = useState(false);
 
-  const fetchProject = async () => {
+  const fetchProject = useCallback(async () => {
     try {
       const res = await projectAPI.getOne(id);
       setProject(res.data);
@@ -62,17 +58,17 @@ export default function ProjectWorkspacePage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
 
   useEffect(() => {
     fetchProject();
-  }, [id]);
+  }, [fetchProject]);
 
   // Save handler for auto-save hook
-  const handleSaveData = async (dataToSave) => {
+  const handleSaveData = useCallback(async (dataToSave) => {
     if (!id) return;
     await projectAPI.update(id, { academicData: dataToSave });
-  };
+  }, [id]);
 
   const { isSaving, lastSaved } = useAutoSave(academicData, handleSaveData, 2000);
 

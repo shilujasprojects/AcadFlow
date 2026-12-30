@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { authAPI } from '../services/api';
 
 const AuthContext = createContext();
@@ -25,9 +25,16 @@ export const AuthProvider = ({ children }) => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
+  const initialTokenRef = useRef(user?.token);
+
+  const logout = useCallback(() => {
+    setUser(null);
+    localStorage.removeItem('acadflow_user');
+  }, []);
+
   useEffect(() => {
     const checkAuth = async () => {
-      if (user?.token) {
+      if (initialTokenRef.current) {
         try {
           const res = await authAPI.getMe();
           setUser((prev) => ({ ...prev, ...res.data }));
@@ -39,7 +46,7 @@ export const AuthProvider = ({ children }) => {
       setLoading(false);
     };
     checkAuth();
-  }, []);
+  }, [logout]);
 
   const login = async (credentials) => {
     const res = await authAPI.login(credentials);
@@ -55,11 +62,6 @@ export const AuthProvider = ({ children }) => {
     setUser(userData);
     localStorage.setItem('acadflow_user', JSON.stringify(userData));
     return userData;
-  };
-
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem('acadflow_user');
   };
 
   const updateUser = (updatedFields) => {

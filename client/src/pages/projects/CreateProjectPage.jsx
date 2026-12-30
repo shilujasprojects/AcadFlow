@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Card, Form, Button, Alert, Spinner, Container, Row, Col } from 'react-bootstrap';
+import { Card, Form, Button, Alert, Spinner, Container } from 'react-bootstrap';
 import { projectAPI, templateAPI } from '../../services/api';
 import { FolderPlus, ArrowLeft, LayoutTemplate } from 'lucide-react';
 

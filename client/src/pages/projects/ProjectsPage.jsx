@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Row, Col, Card, Button, Form, Badge, Spinner, Modal, Alert } from 'react-bootstrap';
+import { Row, Col, Card, Button, Form, Badge, Spinner, Modal } from 'react-bootstrap';
 import { projectAPI, documentAPI } from '../../services/api';
 import {
   FolderKanban,
@@ -9,9 +9,6 @@ import {
   Search,
   Trash2,
   Edit,
-  ExternalLink,
-  FileSpreadsheet,
-  CheckCircle2,
 } from 'lucide-react';
 
 export default function ProjectsPage() {

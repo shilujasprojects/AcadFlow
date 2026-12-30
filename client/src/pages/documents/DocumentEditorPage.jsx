@@ -1,14 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
   Navbar,
   Button,
   Form,
   Spinner,
-  Badge,
   ButtonGroup,
-  Row,
-  Col,
 } from 'react-bootstrap';
 import { documentAPI } from '../../services/api';
 import {
@@ -20,9 +17,6 @@ import {
   Edit3,
   Plus,
   Trash2,
-  MoveUp,
-  MoveDown,
-  CheckCircle,
 } from 'lucide-react';
 import AcademicDocumentStudio from '../../components/academic/AcademicDocumentStudio';
 
@@ -36,7 +30,7 @@ export default function DocumentEditorPage() {
   const [saving, setSaving] = useState(false);
   const [viewMode, setViewMode] = useState('split'); // 'editor', 'split', 'preview'
 
-  const fetchDocument = async () => {
+  const fetchDocument = useCallback(async () => {
     try {
       const res = await documentAPI.getOne(id);
       setDocument(res.data);
@@ -46,11 +40,11 @@ export default function DocumentEditorPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
 
   useEffect(() => {
     fetchDocument();
-  }, [id]);
+  }, [fetchDocument]);
 
   const handleBlockChange = (sectionIdx, blockIdx, field, value) => {
     const updated = [...sections];

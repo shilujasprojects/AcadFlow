@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Row, Col, Card, Button, Badge, Spinner } from 'react-bootstrap';
 import { documentAPI } from '../../services/api';
@@ -10,7 +10,6 @@ import {
   Download,
   Edit,
   RefreshCw,
-  ExternalLink,
   Plus,
   Trash2,
 } from 'lucide-react';
@@ -26,7 +25,7 @@ export default function DocumentsPage() {
   const [exportingId, setExportingId] = useState(null);
   const [showCreateModal, setShowCreateModal] = useState(openCreateParam);
 
-  const fetchDocuments = async () => {
+  const fetchDocuments = useCallback(async () => {
     try {
       const res = await documentAPI.getAll(projectId || undefined);
       setDocuments(res.data || []);
@@ -35,11 +34,11 @@ export default function DocumentsPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [projectId]);
 
   useEffect(() => {
     fetchDocuments();
-  }, [projectId]);
+  }, [fetchDocuments]);
 
   const handleExport = async (docId, format, docTitle) => {
     setExportingId(`${docId}-${format}`);

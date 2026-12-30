@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { Row, Col, Card, Form, Button, Badge, Spinner, Alert, Modal, ButtonGroup } from 'react-bootstrap';
+import React, { useEffect, useState, useCallback } from 'react';
+import { Row, Col, Card, Form, Button, Badge, Spinner, Modal, ButtonGroup } from 'react-bootstrap';
 import { referenceAPI } from '../../services/api';
-import { Bookmark, Plus, Search, Copy, Check, Trash2, ExternalLink, RefreshCw } from 'lucide-react';
+import { Bookmark, Plus, Copy, Check, Trash2 } from 'lucide-react';
 
 export default function ReferencesPage() {
   const [references, setReferences] = useState([]);
@@ -38,14 +38,14 @@ export default function ReferencesPage() {
     }
   };
 
-  const fetchFormattedBibliography = async () => {
+  const fetchFormattedBibliography = useCallback(async () => {
     try {
       const res = await referenceAPI.getBibliography({ style });
       setFormattedBib(res.data || []);
     } catch (err) {
       console.error('Error formatting bibliography:', err);
     }
-  };
+  }, [style]);
 
   useEffect(() => {
     fetchReferences();
@@ -55,7 +55,7 @@ export default function ReferencesPage() {
     if (references.length > 0) {
       fetchFormattedBibliography();
     }
-  }, [references, style]);
+  }, [references, fetchFormattedBibliography]);
 
   // Task 3.5: Fetch DOI/URL metadata
   const handleDoiLookup = async () => {

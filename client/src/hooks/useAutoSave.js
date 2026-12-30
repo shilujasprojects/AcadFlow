@@ -5,6 +5,11 @@ export function useAutoSave(data, onSave, delay = 2000) {
   const [lastSaved, setLastSaved] = useState(null);
   const [error, setError] = useState(null);
   const initialRender = useRef(true);
+  const onSaveRef = useRef(onSave);
+
+  useEffect(() => {
+    onSaveRef.current = onSave;
+  }, [onSave]);
 
   useEffect(() => {
     if (initialRender.current) {
@@ -17,7 +22,7 @@ export function useAutoSave(data, onSave, delay = 2000) {
 
     const timer = setTimeout(async () => {
       try {
-        await onSave(data);
+        await onSaveRef.current(data);
         setLastSaved(new Date());
       } catch (err) {
         console.error('Auto-save error:', err);
